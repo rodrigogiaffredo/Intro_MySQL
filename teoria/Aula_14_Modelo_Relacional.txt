@@ -1,0 +1,106 @@
+
+# MODELO RELACIONAL - RELACIONANDO DADOS ENTRE TABELAS
+
+# Diagrama Entidade Relacionamento (DER)
+
+# ENTIDADE: é o repositório de registros dentro de um banco de dados.
+
+# ATRIBUTO: é a característica do registro simbolizada pelo campo.
+
+# Toda ENTIDADE possui uma coleção de ATRIBUTOS definidos.
+
+# Até agora, criei duas entidades no curso: 'individuos' (com os atributos id, nome, profissao, 
+# nascimento, sexo, peso, altura e nacionalidade) e 'cursos' (com os atributos idcurso, nome, descricao,
+# carga, totaulas e ano).
+
+# CHAVE PRIMÁRIA: é o atributo cujo dado torna o registro único. Nos meus estudos, não existem dois 
+# indivíduos com o mesmo 'id', nem dois cursos com o mesmo 'idcurso'. A presença das chaves primárias é
+# um elemento crucial nos modelos relacionais.
+
+# Chaves primárias servem tanto para identificar as tuplas (registros), quanto para relacionar
+# as entidades.
+
+# Quando representados em fluxogramas, os modelos de relacionamento colocam entidades em RETÂNGULOS,
+# e o relacionamento entre elas em LOSANGOS.
+
+# Por exemplo, ao relacionar as entidades 'individuos' e 'cursos', posso dizer que individuos assistem
+# cursos, portanto eu teria 2 retângulos (individuos e cursos) com um losango no meio escrito
+# 'assistem', tudo conectado por linhas.
+
+# 'individuos'(n)     -> ASSISTEM ->       (n)'cursos'
+#   ENTIDADE          RELACIONAMENTO          ENTIDADE
+
+# Daí o nome DIAGRAMA ENTIDADE-RELACIONAMENTO (DER).
+
+# CARDINALIDADE: tipifica a relação entre as diferentes entidades, de acordo com a quantidade de
+                 relações possíveis entre elas.
+
+# 'N' para 'N': a cardinalidade das entidades nos meus estudos é 'n' para 'n', pois tanto um 
+# indivíduo pode assistir 'n' cursos, quanto um curso pode ser assistido por 'n' indivíduos.
+
+# '1' para '1': outro exemplo, no ordenamento jurídico brasileiro os casamentos são monogâmicos, 
+# portanto seu eu tiver as entidades 'marido' e 'esposa', a cardinalidade entre elas será '1' para '1'.
+
+# '1' para 'N': outro exemplo, biologicamente um pai pode ter vários filhos, mas um filho só pode ter
+# um pai, portanto se eu tiver as entidades 'pais' e 'filhos' a cardinalidade entre elas é '1' para 'n'.
+
+
+# CHAVE ESTRANGEIRA: é a chave primária de uma entidade, que é transportada para a outra entidade com a
+#                    qual será estabelecida a relação. De uma maneira simplificada, a relação entre
+#                    tabelas é estabelecida através de uma troca de chaves que segue regras definidas.
+
+# Para a entidade que recebe, a chave é estrangeira, mas para a entidade que envia, ela é primária. Sim,
+# a chave estrangeira de alguém é a chave primária de outrem.
+
+# Para definir as regras de criação das chaves estrangeiras, nos baseamos na cardinalidade. Portanto, o 
+# fluxo de criação de um banco de dados com múltiplas entidades se parece com:
+
+# - Modelar entidades
+# - Definir os atributos das entidades
+# - Definir as chaves primárias
+# - Classificar a cardinalidade entre as entidades
+# - Estabelecer a relação de acordo com a cardinalidade
+
+# Cardinalidade '1' para '1': elegemos a entidade dominante, e transferimos a chave primária da entidade
+#                             dominada para dentro dela. No exemplo 'marido' (atributos cpf-marido,
+#                             nome, nascimento, nacionalidade) e 'esposa' (atributos cpf-esposa, nome, 
+#                             nascimento, nacionalidade), elegendo 'marido' como entidade dominante, 
+#                             transferimos o atributo cpf-esposa para dentro dela. O nome do atributo
+#                             não precisa ser igual, mas o TIPO sim. Por exemplo, tipo 'inteiro' de um
+#                             lado exige tipo inteiro do outro lado, se for VARCHAR de um lado, tem que
+#                             ser VARCHAR do outro, e assim sucessivamente (devem ser compatíveis).
+
+
+# Cardinalidade '1' para 'n': a chave primária do lado '1' será a chave estrangeira do lado 'n'.
+
+
+# Cardinalidade 'n' para 'n': transformamos o relacionamento em entidade. Imaginando as entidades
+#                             'cliente' e 'produto' com o relacionamento 'compra' entre elas, este último
+#                             é transformado numa entidade (um retângulo envolvendo o losango) a qual
+#                             terá seus próprios atributos. Os 'n' migram para próximo dela, e o '1'
+#                             passa a figurar nas entidades 'cliente' e 'produto'. As 3 entidades possuem
+#                             suas chaves primárias. Daí brotam outros 2 relacionamentos no lugar do
+#                             primeiro, sendo um entre cliente e compra, e outro entre produto e compra.
+#                             A partir desse momento, passa a valer a regra do '1' para 'n', onde a CP
+#                             do lado '1' vai para dentro do lado 'n'.
+
+
+# CLIENTE(1)       relacionamento      (n)COMPRA(n)        relacionamento      (1)PRODUTO
+# CP: CPF                                CP: id-compra                           CP: cod-prod 
+# nome                                   data                                    nome
+# endereco                               forma-pagto                             fabricante
+# telefone                                                                       preco 
+
+# Feito o rearranjo, a entidade COMPRA recebe as CPs de cliente (CPF) e de PRODUTO (cod-prod), e assim
+# se estabelece a relação 'n' para 'n' entre elas. A entidade COMPRA terá duas CHAVES ESTRANGEIRAS, uma
+# vindo de cada entidade.
+
+# CLIENTE(1)       relacionamento      (n)COMPRA(n)        relacionamento      (1)PRODUTO
+# CP: CPF                                CP: id-compra                           CP: cod-prod 
+# nome                                   data                                    nome
+# endereco                               forma-pagto                             fabricante
+# telefone                               CE: CPF-cliente                         preco 
+#                                        CE: cod-produto
+
+
+

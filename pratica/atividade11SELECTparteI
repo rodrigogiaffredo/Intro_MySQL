@@ -1,0 +1,98 @@
+
+# PRÁTICA DO COMANDO SELECT PARTE I NO LARAGON phpMyAdmin
+
+# O professor preparou um arquivo dump para importar no phpMyAdmin com as tabelas 'cursos' e 
+# 'gafanhotos' (eu editei no arquivo com o Notepad++ e substituí tudo por 'individuos') recheadas
+# de registros.
+
+# Removi completamente o banco de dados 'cadastro' anterior pois o arquivo dump criado pelo
+# professor não era mesclável e não tinha UPSERT em caso de já existir por exemplo uma tabela com
+# alguns dados a ser apenas atualizada com os novos.
+
+# Adicionalmente, editei diretamente no arquivo .sql via Notepad++ o nome da tabela 'gafanhoto' para
+# 'individuos', e incluí IF NOT EXISTS nas criações das tabelas.
+
+# Selecionando todos os registros de todos os campos da tabela 'cursos' ordenados pelo campo 
+# 'nome' de forma crescente:
+# USE cadastro;
+# SELECT * FROM cursos
+# ORDER BY nome;
+
+# Selecionando todos os registros de todos os campos da tabela 'cursos' ordenados pelo campo 
+# 'nome' de forma decrescente:
+# USE cadastro;
+# SELECT * FROM cursos
+# ORDER BY nome DESC;
+
+# Selecionando todos os registros dos campos 'nome', 'carga' e 'ano' da tabela 'cursos' ordenados
+# pelo campo 'nome':
+# USE cadastro;
+# SELECT nome, carga, ano FROM cursos
+# ORDER BY nome;
+
+# Selecionando todos os registros dos campos 'nome', 'carga' e 'ano' da tabela 'cursos' ordenados
+# pelo campo 'nome' mostrando primeiro a coluna 'ano':
+# USE cadastro;
+# SELECT ano, nome, carga FROM cursos
+# ORDER BY nome;
+
+# Ordenamento aninhado dos campos ano e nome:
+# USE cadastro;
+# SELECT ano, nome, carga FROM cursos
+# ORDER BY ano, nome;
+
+# Selecionando registros específicos de todos os campos ordenados por campos específicos:
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE ano = '2016'
+# ORDER BY nome;
+
+# Selecionando registros específicos de campos específicos ordenados por campos específicos:
+# USE cadastro;
+# SELECT nome, descricao, carga FROM cursos
+# WHERE ano = '2016'
+# ORDER BY nome;
+# Nota: é perfeitamente possível ordenar por um campo que não esteja no result set (ordenei por 
+# 'ano' mas não mostrei os dados do campo 'ano')
+
+# Usando WHERE com outros operadores relacionais, além do '=' (usei todos, mas registrei esse):
+# USE cadastro;
+# SELECT nome, descricao, ano FROM cursos
+# WHERE ano != '2015'
+# ORDER BY ano, nome;
+
+# Usando o operador relacional BETWEEN..AND retornando todos os campos:
+# USE cadastro
+# SELECT * FROM cursos
+# WHERE totaulas BETWEEN '20' AND '30'
+# ORDER BY nome;
+
+# Usando o operador relacional BETWEEN..AND retornando campos específicos em ordem aninhada,
+# sendo o primeiro campo ordenador no sentido decrescente, e o segundo crescente:
+# USE cadastro;
+# SELECT nome, ano FROM cursos
+# WHERE ano BETWEEN '2014' AND '2016'
+# ORDER BY ano DESC, nome ASC;
+
+# Usando o operador relacional IN retornando campos específicos e ordenados:
+# USE cadastro;
+# SELECT nome, descricao, ano FROM cursos
+# WHERE ano IN ('2014', '2016', '2020')
+# ORDER BY ano;
+
+# Usando operadores relacionais e operadores lógicos juntos, nesse caso o AND (e):
+# USE cadastro;
+# SELECT nome, carga, totaulas FROM cursos
+# WHERE carga > '35' AND totaulas <= '30'
+# ORDER BY nome;
+
+
+# Usando operadores relacionais e operadores lógicos juntos, nesse caso o OR (ou):
+# USE cadastro;
+# SELECT nome, carga, totaulas FROM cursos
+# WHERE carga > '35' OR totaulas <= '30'
+# ORDER BY nome;
+
+
+
+

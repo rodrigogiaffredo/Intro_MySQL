@@ -1,0 +1,73 @@
+
+# PRÁTICA LARAGON phpMyAdmin COMANDO SELECT PARTE III
+
+# GROUP BY (agrupamento)
+
+# Agrupando os cursos da tabela 'cursos' por carga horária:
+# USE cadastro;
+# SELECT carga FROM cursos
+# GROUP BY carga;
+
+# Adicionando funções de agregação à consulta:
+# USE cadastro;
+# SELECT carga, COUNT(nome) FROM cursos
+# GROUP BY carga;
+
+# Agrupando cursos com mais de 20 aulas na tabela 'cursos' com o comando WHERE:
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE totaulas = '30';
+
+# Adicionando uma condição usando GROUP BY ao invés de AND, para fins de exercitar:
+# USE cadastro;
+# SELECT carga, COUNT(nome) FROM cursos
+# WHERE totaulas = '30'
+# GROUP BY carga;
+
+# Mostrando somente ocorrências de cargas horárias com mais de 3 cursos em ordem decrescente de
+# quantidade de ocorrências, usando agrupamento por função (COUNT):
+# USE cadastro;
+# SELECT carga, COUNT(nome) FROM cursos
+# GROUP BY carga
+# HAVING COUNT(nome) > '3'
+# ORDER BY COUNT(nome) DESC;
+# Nota: o HAVING está para o GROUP BY assim como o WHERE está para o SELECT, no entando, o HAVING 
+#       só pode ser trabalhado através do campo que foi agrupado ou através de uma função. No 
+#       exemplo acima, agrupei por 'carga' portanto ou eu uso 'carga' no HAVING, ou uso uma função
+#       (foi o caso).
+
+# Mostrando somente ocorrências de anos acima de 2013 em ordem decrescente de quantidade de 
+# ocorrências, usando agrupamento por campo (ano):
+# USE cadastro;
+# SELECT ano, COUNT(*) FROM cursos
+# GROUP BY ano
+# HAVING ano > '2013'
+# ORDER BY COUNT(*) DESC;
+
+# Estreitando ainda mais o filtro através da adição do WHERE ao SELECT antes de agrupamento:
+# USE cadastro;
+# SELECT ano, COUNT(*) FROM cursos
+# WHERE totaulas > '30'
+# GROUP BY ano
+# HAVING ano > '2013'
+# ORDER BY COUNT(*) DESC;
+
+# Aninhamento de SELECT para agrupamento de cursos a partir de um determinado ano, com carga horária
+# acima da média:
+# USE cadastro;
+# SELECT carga, COUNT(*) FROM cursos
+# WHERE ano > 2015
+# GROUP BY carga
+# HAVING carga > (SELECT AVG(carga) FROM cursos);
+
+
+# Lição de casa - SELECT parte III
+# Feito no arquivo Atividade_13_SELECT_Parte_III_LicaodeCasa
+
+# 1- Uma lista com as profissões dos indivíduos e suas respectivas quantidades (pessoas por prof.).
+# 2- Mostrar quantos homens e quantas mulheres nasceram após 2005-01-01.
+# 3- Uma lista dos indivíduos que nasceram FORA do Brasil, mostrando país de origem e o total de
+#    pessoas nascidas ali. Só interessam os países com mais de 3 indivíduos nascidos neles.
+# 4- Uma lista agrupada pela altura dos indivíduos, mostrando quantas pessoas pesam mais de 100kg
+#    e que estão acima da média de altura de todos os cadastrados.
+

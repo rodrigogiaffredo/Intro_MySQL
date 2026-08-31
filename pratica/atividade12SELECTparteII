@@ -1,0 +1,118 @@
+
+# PARTE II PRÁTICA DO COMANDO SELECT EXERCITADA VIA LARAGON phpMyAdmin
+
+# Exercitando o operador LIKE para encontrar nomes de cursos começados com a letra 'P':
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome LIKE 'P%';
+
+# Exercitando o operador LIKE para encontrar nomes de cursos terminados com a letra 'A':
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome LIKE '%A';
+
+# NOTA: o comando acima equivale a dizer "selecione na tabela 'cursos' registros que se pareçam com 
+# qualquer coisa terminada em 'aA'".
+
+# Exercitando o operador LIKE para encontrar nomes de cursos que contenham a letra 'A':
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome LIKE '%A%';
+
+# NOTA: o comando acima equivale a dizer "selecione na tabela 'cursos' registros que se pareçam com 
+# qualquer coisa contendo a letra 'aA', inclusive nada (ou seja, o que começa ou termina com 'aA'
+# também será selecionado)".
+
+# Exercitando o operador NOT LIKE para encontrar cursos cujos nomes não contenham a letra 'A':
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome NOT LIKE '%A%;
+
+# Exercitando wild card em posições heterodoxas (cursos começando com PH e contendo P com qualquer
+# coisa no meio e no final):
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome LIKE 'PH%P%';
+
+# Procurando pessoas com o nome 'Silva' na tabela 'individuos':
+# USE cadastro;
+# SELECT * FROM individuos
+# WHERE nome LIKE '%Silva%';
+
+# A consulta acima mostra também nomes como 'Silvana', portanto se quiser saber somente os registros
+# com o sobrenome 'Silva', posso pesquisar 'Silva' com um espaço antes:
+
+# USE cadastro;
+# SELECT * FROM individuos
+# WHERE nome LIKE '%_silva%';
+
+# Exercitando a wild card '_' exigindo a existência de algo após o último 'p':
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome LIKE 'PH%P_';
+
+# Ou seja, a query retornou todos os cursos que possuem um nome começando com 'phPH', seguido de 
+# qualquer outra coisa ou nada, e terminado por 'pP' mais alguma coisa, obrigatoriamente.
+
+# Exercitando a wild card '_' exigindo a existência de dois caracteres numa determinada condição (ou
+# seja, duplicando o '_' resultando em '__'):
+# USE cadastro;
+# SELECT * FROM cursos
+# WHERE nome LIKE 'p__t%';
+
+# Ou seja, a query retornou todos os cursos cujos nomes começam com 'pP', são seguidos de dois
+# caracteres, e da letra 'tT' seguida de qualquer coisa ou nada.
+
+# Distinguindo as diferentes nacionalidadesna tabela 'individuos', ordenadas de forma crescente:
+# USE cadastro;
+# SELECT DISTINCT nacionalidade FROM individuos
+# ORDER BY nacionalidade;
+
+# Contando o número de pessoas cadastradas na tabela 'individuos' através de seus nomes:
+# USE cadastro;
+# SELECT COUNT(nome) FROM individuos;
+
+# Nota: para saber o total de registros da tabela, podemos usar também o (*) como variável:
+# USE cadastro;
+# SELECT COUNT(*) FROM cursos;
+
+# Pesquisando cursos com mais de 40 horas na tabela 'cursos', na lógica de mescla de função, 
+# variável, operador, parâmetro, constraint, etc.:
+# USE cadastro;
+# SELECT COUNT(*) FROM cursos
+# WHERE carga > '40';
+
+# Pesquisando a maior carga horária da tabela 'cursos':
+# USE cadastro;
+# SELECT MAX(carga) FROM cursos;
+
+# Pesquisando o curso com o maior número de aulas em 2016 na tabela 'cursos':
+# USE cadastro;
+# SELECT MAX(totaulas) FROM cursos
+# WHERE ano = '2016';
+
+# Retornando a soma de todas as aulas dadas em 2016 segundo a tabela 'cursos':
+# USE cadastro;
+# SELECT SUM(totaulas) FROM cursos
+# WHERE ano = '2016';
+
+# Calculando a média de peso dos homens da tabela 'individuos':
+# USE cadastro;
+# SELECT AVG(peso) FROM individuos
+# WHERE sexo = 'M';
+
+
+
+# LIÇÃO DE CASA - SELECT PARTE I E PARTE II
+# (respostas no arquivo Atividade_12_SELECT_Partes_IeII_LicaodeCasa)
+
+# 1- Uma lista com os nomes de todas as mulheres da tabela 'individuos';
+# 2- Uma lista com os dados de todos os nascidos entre 2000-01-01 e 2015-12-31;
+# 3- Uma lista com os nomes de todos os homens que trabalham como programadores;
+# 4- Uma lista com os dados de todas as mulheres nascidas no Brasil cujo nome comece com 'J';
+# 5- Uma lista com nome e nacionalidade dos homens com Silva no nome, NÃO nascidos no Brasil, e que
+#    pesam menos de 100kg.
+# 6- Selecionar a maior altura dos homens moradores do Brasil;
+# 7- Mostrar a média de peso dos indivíduos cadastrados na tabela 'individuos';
+# 8- Mostrar o menor peso entre as mulheres nascidas FORA do Brasil entre 1990-01-01 e 2000-12-31;
+# 9- Mostrar quantas mulheres medem mais de 1.90m.

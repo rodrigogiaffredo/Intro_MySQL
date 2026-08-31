@@ -1,0 +1,35 @@
+
+# Lição de casa - SELECT parte III
+
+# 1- Uma lista com as profissões dos indivíduos e suas respectivas quantidades.
+
+USE cadastro;
+SELECT profissao, COUNT(*) FROM individuos
+GROUP BY profissao;
+
+# 2- Mostrar quantos homens e quantas mulheres nasceram após 2005-01-01.
+
+USE cadastro;
+SELECT sexo, COUNT(*) FROM individuos
+WHERE nascimento > '2005-01-01'
+GROUP BY sexo;
+
+# 3- Uma lista dos indivíduos que nasceram FORA do Brasil, mostrando país de origem e o total de
+#    pessoas nascidas ali. Só interessam os países com mais de 3 indivíduos nascidos neles.
+
+USE cadastro;
+SELECT nacionalidade, COUNT(*) FROM individuos
+WHERE nacionalidade != 'Brasil'
+GROUP BY nacionalidade
+HAVING COUNT(*) > 3;
+
+
+# 4- Uma lista agrupada pela altura dos indivíduos, mostrando quantas pessoas pesam mais de 100kg
+#    e que estão acima da média de altura de todos os cadastrados.
+
+USE cadastro;
+SELECT altura, COUNT(*) FROM individuos
+WHERE peso > '100'
+GROUP BY altura
+HAVING altura > (SELECT AVG(altura) FROM individuos);
+

@@ -1,0 +1,80 @@
+
+# PARTE PRÁTICA LARAGON phpMyAdmin INNER JOIN - VÁRIAS TABELAS
+
+# No exemplo desenvolvido durante o curso, existe a possibilidade de um indivíduo assistir 'n' cursos, e 
+# de um curso ser assistido por 'n' indivíduos, resultando numa cardinalidade 'muitos para muitos'.
+
+# 'individuo'(entidade) 'n'             assistir (relacionamento)             'n' cursos (entidade)
+
+# Portanto o RELACIONAMENTO 'Assistir' tem potencial para se transformar em nova ENTIDADE, aproximando os 
+# 'n' de si, e fazendo brotar '1' ao lado das entidades 'individuos' e 'cursos'. O novo DER seria:
+
+# 'individuo'(entidade) '1'           'n' assistir (entidade) 'n'             '1' cursos (entidade)
+
+# A partir daí, surgem dois relacionamentos de '1' para 'muitos', os quais aprendi como operar em detalhes 
+# na Aula_15_Chaves_Estrangeiras_e_JOIN.
+
+# Transformando relacionamento em entidade, a partir da criação da tabela 'individuo_assiste_curso':
+# USE cadastro;
+# CREATE TABLE individuo_assiste_curso (
+    id INT NOT NULL AUTO_INCREMENT,
+    data DATE,
+    idindividuo INT,
+    idcurso INT,
+    PRIMARY KEY (id),
+    FOREIGN KEY (idindividuo) REFERENCES individuos(id),
+    FOREIGN KEY (idcurso) REFERENCES cursos(idcurso)
+) DEFAULT CHARSET = utf8mb3;
+
+# Inserindo um registro na nova entidade, conectando o indivíduo 1 ao curso 2:
+# USE cadastro;
+# INSERT INTO individuo_assiste_curso VALUES
+# (DEFAULT, '2014-03-01', '1', '2');
+
+# Nota: usei SELECT * FROM individuo_assiste_curso para visualizar a inserção do registro via comando.
+#       A partir daí, inseri outros registros manualmente no phpMyAdmin selecionando a tabela e usando
+#       a aba 'Insert'.
+
+# Primeiro SELECT com junção das 3 tabelas (dando apelidos para as tabelas). O result set será uma junção
+# de todos os campos das tabelas 'individuos' e 'individuo_assiste_curso' apenas para os registros onde 
+# houver uma relação estabelecida.
+# USE cadastro;
+# SELECT * FROM individuos i
+# JOIN individuo_assiste_curso a 
+# ON i.id = a.idindividuo;
+
+# Incluindo dados do indivíduo e do curso na consulta:
+# USE cadastro;
+# SELECT i.id, i.nome, a.idindividuo, idcurso FROM individuos i
+# JOIN individuo_assiste_curso a
+# ON i.id = a.idindividuo;
+
+# Deixando somente o nome do indivíduo e o curso que ele está assistindo na consulta, ordenado por nome
+# do indivíduo:
+# USE cadastro;
+# SELECT i.nome, idcurso FROM individuos i
+# JOIN individuo_assiste_curso a
+# ON i.id = a.idindividuo
+# ORDER BY i.nome;
+
+# Consulta geral incluindo o nome do curso, o qual está numa terceira tabela:
+# USE cadastro;
+# SELECT * FROM individuos i
+# JOIN individuo_assiste_curso a
+# ON i.id = a.idindividuo
+# JOIN cursos c
+# ON a.idcurso = c.idcurso
+# ORDER BY i.nome;
+
+# Nota: o result set da consulta acima é literalmente a exibição das 3 tabelas lado a lado, sendo a 
+# tabela relação no meio, mostrando todos os campos dos registros onde há uma relação estabelecida.
+
+# Consulta específica dos nomes dos indivíduos e dos cursos - os quais estão numa terceira tabela:
+# USE cadastro;
+# SELECT i.nome, c.nome FROM individuos i
+# JOIN individuo_assiste_curso a
+# ON i.id = a.idindividuo
+# JOIN cursos c
+# ON a.idcurso = c.idcurso
+# ORDER BY i.nome;
+

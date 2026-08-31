@@ -1,0 +1,111 @@
+
+# MODELO RELACIONAL PARTE II
+
+# O fluxo de criação de um banco de dados com múltiplas entidades se parece com:
+
+# - Modelar entidades
+# - Definir os atributos das entidades
+# - Definir as chaves primárias
+# - Classificar a cardinalidade entre as entidades
+# - Estabelecer a relação de acordo com a cardinalidade via chaves estrangeiras
+
+
+# MODELO RELACIONAL PARTE II NO LARAGON phpMyAdmin
+
+# Estabelecendo a cardinalidade '1' para 'n' entre as tabelas 'individuos' e 'cursos' numa relação
+# de preferência, onde cada indivíduo pode preferir um curso, mas cada curso pode ser o preferido 
+# de vários indivíduos; para isso vou criar a chave estrangeira 'cursopreferido' contendo a chave
+# primária do lado '1' (idcurso):
+# ----------------------------
+# Etapa 1: adicionando o campo
+# ----------------------------
+# USE cadastro;
+# ALTER TABLE individuos
+# ADD COLUMN cursopreferido INT;
+# --------------------------------------
+# Etapa 2: definindo a Chave Estrangeira 
+# --------------------------------------
+# USE cadastro;
+# ALTER TABLE individuos
+# ADD FOREIGN KEY (cursopreferido)
+# REFERENCES cursos(idcurso);
+
+# Nota: após a execução dos comandos, o atributo (chave estrangeira) 'cursopreferido' da entidade 
+#       'individuos' estará ligado ao atributo (chave primária) 'idcursos' da entidade 'cursos'.
+
+# Agora é hora de (no exercício) associar o aluno com 'id' 1 ao curso 'idcurso' 6:
+
+# --------------------------------------------------
+# Etapa 3: associando indivíduos a cursos preferidos
+# --------------------------------------------------
+# USE cadastro;
+# UPDADE individuos SET cursopreferido = '6'
+# WHERE id = '1';
+
+# Para atualizar outros alunos, usei a funcionalidade do phpMyAdmin de digitar diretamente no campo
+# através da aba 'Browse' da respectiva tabela, pois atualizar via comando tomaria muito tempo da
+# aula.
+
+# Apagando um curso que não tem nenhum aluno que o prefira (no exercício usamos o '28 - HTML4'):
+# USE cadastro;
+# DELETE FROM cursos WHERE idcurso = '28';
+
+# Nota: se eu tentar fazer o mesmo com o curso '6', não será possível pois há uma questão de 
+#       integridade referencial, já que indivíduos preferem esse curso, e se ele for removido,
+#       o registro desses indivíduos ficará inconsistente, contrariando o ACID.
+
+# Usando o comando JOIN para visualizar dados de ambas as tabelas na consulta via SELECT,
+# associando cada indivíduo a todos os cursos:
+# USE cadastro;
+# SELECT individuos.nome, individuos.cursopreferido, 
+# cursos.nome, cursos.ano 
+# FROM individuos
+# JOIN cursos
+# ON cursos.idcurso = individuos.cursopreferido;
+
+# A mesma consulta, sem a coluna 'cursopreferido' no result set:
+# USE cadastro;
+# SELECT individuos.nome,  
+# cursos.nome, cursos.ano 
+# FROM individuos
+# JOIN cursos
+# ON cursos.idcurso = individuos.cursopreferido;
+
+# A mesma consulta, sem a coluna 'cursopreferido' no result set, ordenada por nome de indivíduo:
+# USE cadastro;
+# SELECT individuos.nome,  
+# cursos.nome, cursos.ano 
+# FROM individuos
+# JOIN cursos
+# ON cursos.idcurso = individuos.cursopreferido
+# ODER BY individuos.nome;
+
+# A mesma consulta, sem a coluna 'cursopreferido' no result set, ordenada por nome de indivíduo, 
+# dando apelidos para as tabelas através da cláusula AS:
+# USE cadastro;
+# SELECT i.nome,  
+# c.nome, c.ano 
+# FROM individuos AS i
+# JOIN cursos AS c
+# ON c.idcurso = i.cursopreferido
+# ODER BY i.nome;
+
+# A mesma consulta, sem a coluna 'cursopreferido' no result set, dando apelidos para as tabelas 
+# através da cláusula AS, INCLUINDO os indivíduos sem curso preferido:
+# USE cadastro;
+# SELECT i.nome,  
+# c.nome, c.ano 
+# FROM individuos AS i
+# LEFT OUTER JOIN cursos AS c
+# ON c.idcurso = i.cursopreferido;
+
+
+# A mesma consulta, sem a coluna 'cursopreferido' no result set, dando apelidos para as tabelas 
+# através da cláusula AS, INCLUINDO os cursos sem indivíduos que os preferiram:
+# USE cadastro;
+# SELECT i.nome,  
+# c.nome, c.ano 
+# FROM individuos AS i
+# RIGHT OUTER JOIN cursos AS c
+# ON c.idcurso = i.cursopreferido;
+

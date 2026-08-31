@@ -1,0 +1,59 @@
+
+# LIÇÃO DE CASA - SELECT PARTE I E PARTE II
+
+# 1- Uma lista com os nomes de todas as mulheres da tabela 'individuos';
+
+USE cadastro;
+SELECT nome FROM individuos
+WHERE sexo = 'F';
+
+# 2- Uma lista com os dados de todos os nascidos entre 2000-01-01 e 2015-12-31;
+
+USE cadastro;
+SELECT * FROM individuos
+WHERE nascimento BETWEEN '2000-01-01' AND '2015-12-31';
+
+# 3- Uma lista com os nomes de todos os homens que trabalham como programadores;
+
+USE cadastro;
+SELECT nome FROM individuos
+WHERE sexo = 'M' AND profissao = 'programador';
+
+
+# 4- Uma lista com os dados de todas as mulheres nascidas no Brasil cujo nome comece com 'J';
+
+USE cadastro;
+SELECT * FROM individuos
+WHERE sexo = 'F' AND nacionalidade = 'Brasil' AND nome LIKE 'J%';
+
+# 5- Uma lista com nome e nacionalidade dos homens com Silva no nome, NÃO nascidos no Brasil, e que
+#    pesam menos de 100kg.
+
+USE cadastro;
+SELECT nome, nacionalidade FROM individuos
+WHERE sexo = 'M' AND nome LIKE '_Silva%'
+AND nacionalidade != 'Brasil' AND peso < '100';
+
+# 6- Selecionar a maior altura dos homens moradores do Brasil;
+
+USE cadastro;
+SELECT MAX(altura) FROM individuos
+WHERE sexo = 'M' AND nacionalidade = 'Brasil';
+
+# 7- Mostrar a média de peso dos indivíduos cadastrados na tabela 'individuos';
+
+USE cadastro;
+SELECT AVG(peso) FROM individuos;
+
+# 8- Mostrar o menor peso entre as mulheres nascidas FORA do Brasil entre 1990-01-01 e 2000-12-31;
+
+USE cadastro;
+SELECT MIN(peso) FROM individuos
+WHERE sexo = 'F' AND nacionalidade != 'Brasil'
+AND nascimento BETWEEN '1990-01-01' AND '2000-12-31';
+
+# 9- Mostrar quantas mulheres medem mais de 1.90m.
+
+USE cadastro;
+SELECT COUNT(*) FROM individuos
+WHERE sexo = 'F' AND altura > '1.90';

@@ -1,0 +1,78 @@
+
+# COMANDO SELECT - PARTE III
+
+# Relembrando o conceito de distinção: comando DISTINCT tem como result set O DADO que atende os
+# critérios resultantes das constraints, parâmetros e operadores contidos na linha de código.
+
+# Por exemplo: num grupo de pessoas com idades diferentes, 2 delas têm 65 anos, 2 outras têm 3 anos,
+# outras 3 têm 32 anos e 1 tem 30 anos. Ao usar o comando DISTINCT, terei o result set de 65, 3, 
+# 32 e 30 (os dados únicos, sem as repetições - ou as diferentes idades sem as repetições).
+
+# Distinguir considera apenas uma ocorrência de cada valor repetido, ou seja, o foco do comando
+# DISTINCT é em QUAIS são os dados.
+
+
+# GROUP BY (agrupamento)
+
+# Por outro lado, quando quero agrupar registros com base em critérios comuns, o result set esperado
+# não é apenas uma descrição de quais são esses dados. Quero que todos os registros que aderem às
+# combinações de constraints, parâmetros e operadores apareçam juntos, com base naquilo que os une.
+
+# Ainda no exemplo acima, o result set seria fulano e beltrano com 65, ciclano e herculano com 3, 
+# narone, renano e norena com 32, e zilore com 30 anos.
+
+# Agrupar considera todas as ocorrências de cada valor repetido, ou seja, o foco do comando
+# GROUP BY é na QUANTIDADE DE OCORRÊNCIAS de um dado.
+
+# SELECT campo FROM tabela
+# GROUP BY campo;
+
+# Nota: é possível combinar parâmetros, funções, constraints, operadores, etc. com o comando
+# GROUP BY, e é nesse momento que as diferenças entre DISTINCT e GROUP BY ficam mais evidentes:
+
+# Exemplo:
+# SELECT campo, FUNÇÃO(campo) FROM tabela
+# GROUP BY campo;
+
+# É perfeitamente possível fazer agrupamentos usando o comando WHERE, aliás instintivamente é o modo
+# que mais combina com meu tipo de raciocínio.
+
+# SELECT * FROM tabela HWERE campo operador valor;
+
+
+# GROUP BY..HAVING (agrupamento condicional)
+
+# Para além do agrupamento geral (de todas as ocorrências similares), é possível agrupar com base em
+# condições específicas, por exemplo, cursos agrupados por carga, porém no result set quero apenas
+# aqueles com mais de 3 ocorrências. Para isso uso o parâmetro HAVING.
+
+# SELECT campo, FUNÇÃO(campo) FROM tabela
+# GROUP BY *campo
+# HAVING FUNÇÃO(*campo) OPERADOR valor;
+
+# Nota: o HAVING está para o GROUP BY assim como o WHERE está para o SELECT, no entando, o HAVING 
+#       só pode ser trabalhado através do *campo que foi agrupado, ou de funções.
+
+# Do mesmo modo que os demais comandos, é possível mesclar o GROUP BY..HAVING com diferentes funções,
+# parâmetros, constraints, operadores, etc.
+
+# SELECT campo, FUNÇÃO(*) FROM tabela
+# WHERE campo OPERADOR valor
+# GROUP BY *campo
+# HAVING *campo OPERADOR valor
+# ORDER BY FUNÇÃO(*) CONSTRAINT;
+
+
+# ANINHAMENTO DE SELECT COM PARÂMETRO DO 'HAVING'
+
+# Útil por exemplo quando quero utilizar como critério de agrupamento, uma determinada função 
+# aplicada à tabela inteira. Se eu quero agrupar todos os cursos com carga horária acima da média
+# das cargas horárias, uso esse artifício.
+
+# SELECT campo, COUNT(*) FROM tabela
+# WHERE campo OPERADOR valor
+# GROUP BY campo
+# HAVING campo OPERADOR (SELECT FUNÇÃO(campo) FROM tabela)
+# ORDER BY campo;
+
+

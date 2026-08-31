@@ -1,0 +1,165 @@
+
+# MODELO RELACIONAL PARTE II
+
+# O fluxo de criação de um banco de dados com múltiplas entidades se parece com:
+
+# - Modelar entidades
+# - Definir os atributos das entidades
+# - Definir as chaves primárias
+# - Classificar a cardinalidade entre as entidades
+# - Estabelecer a relação de acordo com a cardinalidade via chaves estrangeiras
+
+# Detalhes sobre cardinalidade e chaves estrangeiras na Aula_14_Modelo_Relacional.
+
+# Princípio ACID é fundamental da teoria de bancos de dados, e possui 4 pilares:
+
+# A = atomicidade (ou tudo acontece, ou nada é considerado)
+# C = consistência (o banco deve estar ok antes e depois da transação)
+# I = isolamento (duas transações em paralelo não podem afetar uma a outra)
+# D = durabilidade (os dados gerados nas transações devem durar o tempo necessário)
+
+# Caso contrário o banco de dados é devolvido imediatamente ao seu estado anterior à execução
+# da transação.
+
+# Ao criar tabelas, devo garantir o uso de engines de criação que aceitem esses 4 princípios. No 
+# phpMyAdmin a engine default já é a InnoDB (compatível), mas eu poderia deixar isso claro usando
+# um comando no ato da criação da tabela, para garantir (inclusive os arquivos dump gerados têm 
+# essa linha).
+
+# Adicionalmente, essa engine permite o uso de CHAVES ESTRANGEIRAS, cruciais para estabelecer as
+# relações entre as tabelas, garantindo a integridade referencial entre elas.
+
+# FOREIGN KEY..REFERENCES (chave estrangeira)
+
+# O comando utilizado para a designação de uma chave estrangeira é o FOREIGN KEY..REFERENCES. 
+# Primeiro adiciono o campo que será usado como chave estrangeira, e em seguida designo esse campo
+# como chave estrangeira referenciando a chave primária da tabela de onde ele está 'vindo'.
+
+# ALTER TABLE tabeladestino
+# ADD COLUMN campo TIPO;
+
+# ALTER TABLE tabeladestino
+# ADD FORIGN KEY (campo)
+# REFERENCES tabelaorigem(chaveprimaria);
+
+* Nota: campo e (campo) são o mesmo.
+
+# O primeiro exemplo da aula é imaginar a relação '1' para 'n' entre as entidades 'individuos' e 
+# 'cursos' onde cada indivíduo pode PREFERIR um curso, mas cada curso pode ser preferido por vários
+# indivíduos, estabelecendo portanto uma cardinalidade de 'um para muitos'.
+
+# Lembrando da regra de cardinalidade '1' para 'n', devo trazer a chave primária do lado '1' (no 
+# caso 'idcurso' da entidade 'cursos') para dentro do lado 'n' (entidade 'indivíduos') dando o 
+# nome de 'cursopreferido'.
+
+# Nota: a chave estrangeira não precisa ter o mesmo NOME da chave primária a que ela se refere, mas
+#       obrigatoriamente deve ter o mesmo TIPO e o mesmo TAMANHO.
+
+# Após a criação da chave estrangeira, o próximo passo é o cadastramento dos cursos preferidos dos
+# indivíduos no campo recém-criado.
+
+# INTEGRIDADE REFERENCIAL 
+
+# Se eu tento apagar um registro da tabela 'cursos' que tem um aluno que o prefere na tabela 
+# 'individuos', não será possível pois ocorrerá o erro de 'Constraint: Foreign Key', justamente 
+# devido ao princípio de integridade referencial. Apagar o curso geraria uma inconsistência nos 
+# registros de todos os indivíduos que o preferem.
+
+# Já os cursos que não possuem indivíduos que os prefiram, podem ser apagados tranquilamente pois
+# nesse caso não haveria nenhum problema de integridade referencial.
+
+
+# JUNÇÕES
+
+# INNER JOIN ou simplesmente JOIN (junção geral dos registros relacionados)
+
+# O comando JOIN possibilita a visualização de dados das tabelas conectadas ao usarmos o comando
+# SELECT.
+
+# SELECT tabelaprincipal.campo, tabelaprincipal.chaveestrangeira, 
+# tabelasecundaria.campo1, tabelasecundaria.campo2 
+# FROM tabelaprincipal
+# JOIN tabelasecundaria;
+
+# O resultado final dessa consulta será uma associação '1' para 'n' de cada registro da tabela
+# principal com todos os registros da tabela secundária.
+
+# Nota: 'campo' e 'chaveestrangeira' se referem a tabela principal; campo1 e campo2 se referem A
+#       tabela secundária.
+
+# Para fazer os filtros corretamente, considerando somente as associações marcadas nas tabelas (no 
+# meu exemplo seria a quais cursos um indivíduo específico está associado), preciso necessariamente
+# usar a cláusula ON.
+
+# JOIN..ON (junção específica dos registros relacionados, excluindo os sem relação no result set)
+
+# SELECT tabelaprincipal.campo, tabelaprincipal.chaveestrangeira, 
+# tabelasecundaria.campo1, tabelasecundaria.campo2 
+# FROM tabelaprincipal
+# JOIN tabelasecundaria
+# ON tabelasecundaria.chaveprimaria = tabelaprincipal.chaveestrangeira;
+
+# Nota: a cláusula ON restringe a pesquisa às coincidências tabela principal + chave estrangeira já
+#       que a chave primária da tabela secundária é justamente a chave estrangeira da principal.
+
+# O JOIN..ON é o chamado INNER JOIN (ou JOIN somente onde há uma relação estabelecida).
+
+# Isso significa que no result set do JOIN..ON, todos os indivídos que ainda não têm um curso 
+# preferido definido ficarão de fora.
+
+# Nota: assim como vários dos demais, o comando JOIN..ON pode vir associado a constraints,
+#       operadores, parâmetros, etc.
+
+# SELECT tabelaprincipal.campo, tabelaprincipal.chaveestrangeira, 
+# tabelasecundaria.campo1, tabelasecundaria.campo2 
+# FROM tabelaprincipal
+# JOIN tabelasecundaria
+# ON tabelasecundaria.chaveprimaria = tabelaprincipal.chaveestrangeira
+# ORDER BY tabelaprincipal.campo;
+
+# Posso criar apelidos para os nomes das tabelas ao fazer o JOIN..ON a fim de diminuir o tamanho 
+# do comando digitado usando a cláusula AS. A definição de quais serão os apelidos das tabelas
+# é feita logo após o FROM (para a principal) e o JOIN (para a secundária):
+
+# SELECT tp.campo, tp.chaveestrangeira, 
+# ts.campo1, ts.campo2 
+# FROM tabelaprincipal AS tp
+# JOIN tabelasecundaria AS ts
+# ON ts.chaveprimaria = tp.chaveestrangeira
+# ORDER BY tp.campo;
+
+# Nota: é fundamental fazer o planejamento do banco de dados em prancheta antes de ir para a parte 
+#       de programação, deixando especificado o máximo possível quais são as chaves primárias e 
+#       estrangeiras, os campos, os tipos, e também os apelidos.
+
+
+# DIREÇÃO..OUTER JOIN (junção geral dos registros INCLUINDO os sem relação no result set)
+
+# Para que o result set traga os registros para os quais não há uma relação estabelecida via chave
+# estrangeira, uso o comando OUTER JOIN, com o prefixo LEFT se eu quiser saber quais registros
+# da tabela principal não possuem correspondência na secundária, e o prefixo RIGHT caso eu queira
+# saber quais registros da tabela secundária não possuem correspondência na principal. No exemplo
+# dos meus estudos, posso saber tanto quais indivíduos não têm cursos preferidos, como quais cursos
+# não têm indivíduos que os prefiram.
+
+# Para saber registros da tabela principal sem relação com a secundária:
+# SELECT tp.campo, tp.chaveestrangeira, 
+# ts.campo1, ts.campo2 
+# FROM tabelaprincipal AS tp
+# LEFT OUTER JOIN tabelasecundaria AS ts
+# ON ts.chaveprimaria = tp.chaveestrangeira;
+
+# Para saber registros da tabela secundária sem relação com a principal:
+# SELECT tp.campo, tp.chaveestrangeira, 
+# ts.campo1, ts.campo2 
+# FROM tabelaprincipal AS tp
+# RIGHT OUTER JOIN tabelasecundaria AS ts
+# ON ts.chaveprimaria = tp.chaveestrangeira;
+
+# LEFT e RIGHT literalmente se referem às tabelas à esquerda do OUTER JOIN, e à direita dele na
+# escrita do comando.
+
+
+
+
+

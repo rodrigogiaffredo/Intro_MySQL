@@ -1,0 +1,86 @@
+
+# INNER JOIN - VÁRIAS TABELAS
+
+Relembrando:
+
+# Cardinalidade 'n' para 'n': transformamos o relacionamento em entidade. Imaginando as entidades
+#                             'cliente' e 'produto' com o relacionamento 'compra' entre elas, este último
+#                             é transformado numa entidade (um retângulo envolvendo o losango) a qual
+#                             terá seus próprios atributos. Os 'n' migram para próximo dela, e o '1'
+#                             passa a figurar nas entidades 'cliente' e 'produto'. As 3 entidades possuem
+#                             suas chaves primárias. Daí brotam outros 2 relacionamentos no lugar do
+#                             primeiro, sendo um entre cliente e compra, e outro entre produto e compra.
+#                             A partir desse momento, passa a valer a regra do '1' para 'n', onde a CP
+#                             do lado '1' vai para dentro do lado 'n'.
+
+# No exemplo desenvolvido durante o curso, existe a possibilidade de um indivíduo assistir 'n' cursos, e 
+# de um curso ser assistido por 'n' indivíduos, resultando numa cardinalidade 'muitos para muitos'.
+
+# 'individuo'(entidade) 'n'             assistir (relacionamento)             'n' cursos (entidade)
+
+# Portanto o RELACIONAMENTO 'Assistir' tem potencial para se transformar em nova ENTIDADE, aproximando os 
+# 'n' de si, e fazendo brotar '1' ao lado das entidades 'individuos' e 'cursos'. O novo DER seria:
+
+# 'individuo'(entidade) '1'           'n' assistir (entidade) 'n'             '1' cursos (entidade)
+
+# A partir daí, surgem dois relacionamentos de '1' para 'muitos', os quais aprendi como operar em detalhes 
+# na Aula_15_Chaves_Estrangeiras_e_JOIN.
+
+# Por ter se tornado uma nova entidade, 'assistir' ganhará atributos próprios ('id' e 'data'), e receberá 
+# as chaves primárias das entidades com cardinalidade '1' ('id' e 'idcurso' - lembrando que na nova 
+# entidade elas podem receber outros nomes, mas devem ser do mesmo tipo e do mesmo tamanho que as 
+# originais). No exercício as chaves estrangeiras contidas na entidade 'assistir' serão chamadas de 
+# 'idindividuo' e 'idcurso'.
+
+# Criação na nova entidade:
+
+# CREATE TABLE nomedanovatabela (
+    campo1 TIPO CONSTRAINTS,
+    campo2 TIPO CONSTRAINTS,
+    ...
+    chaveestrangeira1 TIPO,
+    chaveestrangeira2 TIPO,
+    PRIMARY KEY (campo1),
+    FOREIGN KEY (chaveestrangeira1) REFERENCES tabela1(chaveprimariatabela1),
+    FOREIGN KEY (chaveestrangeira2) REFERENCES tabela2(chaveprimariatabela2)
+) DEFAULT CHARSET = utf8mb3;
+
+# A partir de agora, cada vez que um registro da tabela 1 se conectar com um registro da tabela 2, será 
+# criado um novo registro na tabela do meio, o qual descreve essa relação.
+
+# No meu exemplo, cada vez que um indivíduo assiste um novo curso, é criado um registro na instância 
+# 'assistir' conectando o indivíduo ao curso. Se ele assiste outro curso, é criado outro registro, e assim 
+# sucessivamente - já que cada indivíduo pode assistir diversos cursos, e cada curso pode ser assistido
+# por vários indivíduos.
+
+# Para atualizar a nova instância, posso usar tanto o INSERT INTO, quanto as facilidades de alguma 
+# ferramenta como o phpMyAdmin.
+
+# INSERT INTO nomedanovatabela VALUES
+# (DEFAULT, 'dado1relacionamento1', 'chaveestrangeira1', 'chaveestrangeira2');
+
+# Para visualizar dados da tabela1 e da tabela2 após criar a conexão entre elas, uso o INNER JOIN..ON 
+# usando a técnica de junção de JOINs (reduntante, mas adequado conceitualmente).
+
+# Nota: definir apelidos para as tabelas ao usar o JOIN..ON é uma boa prática recomendada.
+
+# O result set da consulta abaixo (primeira unindo as tabelas) será a totalidade dos campos da tabela 1 
+# mais a totalidade dos campos da tabela 3, apenas para os registros onde houver uma relação estabelecida.
+
+# SELECT * FROM tabela1 t1 
+# JOIN tabela3 t3 
+# ON t1.chaveprimaria = t3.chaveestrangeira1;
+
+# Finalmente, para consultar informações que conectem as 3 tabelas simultâneamente, adiciono mais um 
+# JOIN à consulta:
+
+# SELECT * FROM tabela1 t1 
+# JOIN tabela3 t3 
+# ON t1.chaveprimaria = t3.chaveestrangeira1
+# JOIN tabela2 t2
+# ON t2.chaveprimaria = t3.chaveestrangeira2;
+
+# A consulta acima mostrará todos os campos das 3 tabelas, porém somente com os registros onde houver uma 
+# relação estabelecida.
+
+
